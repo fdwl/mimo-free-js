@@ -1,0 +1,16 @@
+{
+  "name": "mimo-free-js",
+  "version": "1.0.0",
+  "description": "MiMo Free OpenAI-compatible Proxy (Node.js / TypeScript, zero runtime deps)",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/mimo-free-proxy.ts",
+    "build": "tsc",
+    "prod": "node dist/mimo-free-proxy.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+dist/
+proxy.env
+mimo-free-client
