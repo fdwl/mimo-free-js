@@ -15,7 +15,7 @@
  *   MIMO_PROXY_PORT      监听端口 (默认 8788)
  *   MIMO_PROXY_KEY       API KEY (不设则无鉴权)
  *   MIMO_FREE_BASE_URL   上游地址 (默认 https://api.xiaomimimo.com)
- *   MIMO_FREE_CLIENT_FILE 指纹文件路径 (默认 /opt/mimo-free-proxy/mimo-free-client)
+ *   MIMO_FREE_CLIENT_FILE 指纹文件路径 (默认 ./mimo-free-client)
  */
 
 import * as http from 'node:http';
@@ -29,7 +29,7 @@ import * as path from 'node:path';
 const UPSTREAM = (process.env.MIMO_FREE_BASE_URL || 'https://api.xiaomimimo.com').replace(/\/+$/, '');
 const BOOTSTRAP_URL = `${UPSTREAM}/api/free-ai/bootstrap`;
 const CHAT_URL = `${UPSTREAM}/api/free-ai/openai/chat`;
-const CLIENT_FILE = process.env.MIMO_FREE_CLIENT_FILE || '/opt/mimo-free-proxy/mimo-free-client';
+const CLIENT_FILE = process.env.MIMO_FREE_CLIENT_FILE || path.join(process.cwd(), 'mimo-free-client');
 const LISTEN_HOST = process.env.MIMO_PROXY_HOST || '0.0.0.0';
 const LISTEN_PORT = parseInt(process.env.MIMO_PROXY_PORT || '8788', 10);
 const LOCAL_KEY = process.env.MIMO_PROXY_KEY || '';
